@@ -34,7 +34,7 @@ class FichaAnotacoes(CTkFrame, FichaBase):
         ).pack(side="top", fill="x", anchor="n", padx=self.PADDING)
 
         textbox_anotacoes = Textbox(
-            frame_anotacoes, textvariable=self._data["anotacoes"]
+            frame_anotacoes, textvariable=self._data["anotacoes"].data
         )
         textbox_anotacoes.pack(
             side="top", fill="both", expand=True, padx=self.PADDING, pady=(0, self.PADDING)

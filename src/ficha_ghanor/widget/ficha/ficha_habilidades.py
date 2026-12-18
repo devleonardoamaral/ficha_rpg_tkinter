@@ -44,7 +44,7 @@ class FichaHabilidades(CTkFrame, FichaBase):
         ).pack(side="top", fill="x", anchor="n", padx=self.PADDING)
 
         textbox_ataques_fisicos = Textbox(
-            frame_ataques_fisicos, textvariable=self._data["ataques_fisicos"]
+            frame_ataques_fisicos, textvariable=self._data["ataques_fisicos"].data
         )
         textbox_ataques_fisicos.pack(
             side="top", fill="both", expand=True, padx=self.PADDING, pady=(0, self.PADDING)
@@ -59,7 +59,7 @@ class FichaHabilidades(CTkFrame, FichaBase):
         ).pack(side="top", fill="x", anchor="n", padx=self.PADDING)
 
         textbox_habilidades_magias = Textbox(
-            frame_habilidades_magias, textvariable=self._data["habilidades_magias"]
+            frame_habilidades_magias, textvariable=self._data["habilidades_magias"].data
         )
         textbox_habilidades_magias.pack(
             side="top", fill="both", expand=True, padx=self.PADDING, pady=(0, self.PADDING)
@@ -74,7 +74,7 @@ class FichaHabilidades(CTkFrame, FichaBase):
         ).pack(side="top", fill="x", anchor="n", padx=self.PADDING)
 
         textbox_proficiencias = Textbox(
-            frame_proficiencias, textvariable=self._data["proficiencias"]
+            frame_proficiencias, textvariable=self._data["proficiencias"].data
         )
         textbox_proficiencias.pack(
             side="top", fill="both", expand=True, padx=self.PADDING, pady=(0, self.PADDING)

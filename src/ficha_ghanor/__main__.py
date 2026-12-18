@@ -1,4 +1,5 @@
 import json
+import webbrowser
 from pathlib import Path
 from typing import Callable
 
@@ -35,7 +36,7 @@ class App(CTk):
                 Botao("Salvar Como", self.salvar_como),
             ],
         )
-        self.menu.adicionar("Sobre", [Botao("GitHub", lambda: print("Sobre"))])
+        self.menu.adicionar("Sobre", [Botao("GitHub", lambda: webbrowser.open("https://github.com/devleonardoamaral/ficha_rpg_tkinter"))])
         self.menu.pack()
 
         self.frame_abas = FrameAbas(self, fg_color="transparent", corner_radius=5)

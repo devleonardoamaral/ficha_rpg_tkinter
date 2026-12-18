@@ -40,7 +40,8 @@ class Aba[T: CTkFrame](CTkFrame):
 
     @titulo.setter
     def titulo(self, valor: str) -> None:
-        self.label_titulo.configure(text=valor)
+        if self.label_titulo:
+            self.label_titulo.configure(text=valor)
 
     @property
     def conteudo(self) -> T | None:

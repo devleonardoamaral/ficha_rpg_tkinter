@@ -1,6 +1,6 @@
 from customtkinter import CTkFrame, CTkButton
 
-from typing import Callable, Iterable
+from typing import Any, Callable, Iterable
 from dataclasses import dataclass
 
 
@@ -11,7 +11,7 @@ _ALTURA_BOTAO = 30
 @dataclass
 class Botao:
     nome: str
-    comando: Callable[[], None]
+    comando: Callable[[], Any]
 
 
 class ItemBotao(CTkButton):
@@ -19,7 +19,7 @@ class ItemBotao(CTkButton):
         self,
         master,
         text: str,
-        command: Callable[[], None] | None = None,
+        command: Callable[[], Any] | None = None,
     ):
         super().__init__(
             master,

@@ -47,7 +47,7 @@ class FichaInventario(CTkFrame, FichaBase):
         ).pack(side="top", fill="x", anchor="n", padx=self.PADDING)
 
         textbox_equipamento = Textbox(
-            frame_equipamento, textvariable=self._data["equipamento"]
+            frame_equipamento, textvariable=self._data["equipamento"].data
         )
         textbox_equipamento.pack(
             side="top", fill="both", expand=True, padx=self.PADDING, pady=(0, self.PADDING)
@@ -59,7 +59,7 @@ class FichaInventario(CTkFrame, FichaBase):
         ).pack(side="top", fill="x", anchor="n", padx=self.PADDING)
 
         textbox_inventario = Textbox(
-            frame_inventario, textvariable=self._data["equipamento"]
+            frame_inventario, textvariable=self._data["equipamento"].data
         )
         textbox_inventario.pack(
             side="top", fill="both", expand=True, padx=self.PADDING, pady=(0, self.PADDING)

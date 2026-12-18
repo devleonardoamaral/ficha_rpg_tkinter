@@ -139,5 +139,8 @@ class Ficha(CTkFrame):
         if self._modificado:
             return
 
+        if not self._aba.winfo_exists():
+            return
+
         self._modificado = True
         self._aba.titulo = f"{self._aba.titulo}*"

@@ -34,7 +34,7 @@ class FichaPersonagem(CTkFrame, FichaBase):
 
         self._data: dict[str, Variavel[Any, Any]] = {
             nome: Variavel(
-                StringVar(self, "", nome),
+                StringVar(self, "", f"personagem_{nome}"),
                 lambda var: var.get(),
                 lambda var, valor: var.set(str(valor)),
             )
@@ -42,13 +42,13 @@ class FichaPersonagem(CTkFrame, FichaBase):
         }
 
         self._data["idade"] = Variavel(
-            StringVar(self, "", "idade"),
+            StringVar(self, "", "personagem_idade"),
             lambda var: int(var.get() or "0"),
             lambda var, valor: var.set(str(valor)),
         )
 
         self._data["altura"] = Variavel(
-            StringVar(self, "", "altura"),
+            StringVar(self, "", "personagem_altura"),
             lambda var: float(var.get() or "0.0"),
             lambda var, valor: var.set(str(valor)),
         )
@@ -60,7 +60,7 @@ class FichaPersonagem(CTkFrame, FichaBase):
         )
 
         self._data["historia"] = Variavel(
-            Box(str()),
+            StringVar(self, "", "personagem_historia"),
             lambda var: var.get(),
             lambda var, valor: var.set(valor),
         )
@@ -216,7 +216,7 @@ class FichaPersonagem(CTkFrame, FichaBase):
         self.imagem_label.bind("<Button-1>", self.carregar_imagem)
         self.imagem_label.pack(side="top", expand=False)
 
-        self.historia_textbox = Textbox(frame_bottom, self._data["historia"])
+        self.historia_textbox = Textbox(frame_bottom, self._data["historia"].data)
         self.historia_textbox.pack(
             side="top",
             fill="both",
@@ -227,11 +227,7 @@ class FichaPersonagem(CTkFrame, FichaBase):
 
     def carregar(self, dados: dict) -> None:
         FichaBase.carregar(self, dados)
-        self._carregar_historia()
         self._exibir_imagem(self._data["imagem"].data)
-
-    def _carregar_historia(self) -> None:
-        self.historia_textbox.set(self._data["historia"].get())
 
     def _exibir_imagem(self, imagem_bytes: io.BytesIO) -> None:
         if not imagem_bytes.getvalue():

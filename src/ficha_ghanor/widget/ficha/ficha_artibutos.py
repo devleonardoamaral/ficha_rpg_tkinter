@@ -696,7 +696,7 @@ class FichaAtributos(ScrollableFrame, FichaBase):
             row=0, column=5, sticky="n", padx=(IPADDING, PADDING), pady=(PADDING, 0)
         )
 
-        entry_cd_observ = Textbox(frame_cd, self._data["cd_observacoes"])
+        entry_cd_observ = Textbox(frame_cd, textvariable=self._data["cd_observacoes"].data)
         entry_cd_observ.configure(
             height=BIG_ENTRY_SIZE,
             fg_color="transparent",
